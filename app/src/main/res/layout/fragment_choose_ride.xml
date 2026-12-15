@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F8F3"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="16dp">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pick your ride"
+                android:textColor="#183F3B"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/routeSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Seongseo → Keimyung Univ. Station"
+                android:textColor="#7C8983"
+                android:textSize="11sp"/>
+
+            <!-- Route Map -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="175dp"
+                android:layout_marginTop="14dp">
+
+                <org.maplibre.android.maps.MapView
+                    android:id="@+id/rideMapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="7dp"
+                    android:background="#EFFFFFFF"
+                    android:padding="5dp"
+                    android:text="DEMO ROUTE · NOT REAL ROAD DIRECTIONS"
+                    android:textColor="#53645D"
+                    android:textSize="8sp"/>
+
+            </FrameLayout>
+
+            <!-- Vehicle Options -->
+            <RadioGroup
+                android:id="@+id/rideOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <!-- Campus Mini -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/miniCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="#DDECE4"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#B7D4C9"
+                    app:strokeWidth="1dp">
+
+                    <RadioButton
+                        android:id="@+id/miniRide"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:buttonTint="#167568"
+                        android:gravity="center_vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Campus Mini     ₩6,800\n4 seats · demo 3 min"
+                        android:textColor="#183F3B"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Campus Plus -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/plusCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="#EDF1EB"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#E1E8E0"
+                    app:strokeWidth="1dp">
+
+                    <RadioButton
+                        android:id="@+id/plusRide"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:buttonTint="#167568"
+                        android:gravity="center_vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Campus Plus     ₩8,200\nRoomier · demo 6 min"
+                        android:textColor="#183F3B"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Campus XL -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/xlCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="#EDF1EB"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#E1E8E0"
+                    app:strokeWidth="1dp">
+
+                    <RadioButton
+                        android:id="@+id/xlRide"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:buttonTint="#167568"
+                        android:gravity="center_vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Campus XL     ₩10,400\n6 seats · demo 8 min"
+                        android:textColor="#183F3B"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </RadioGroup>
+
+            <!-- Fare Information -->
+            <TextView
+                android:id="@+id/rideFare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Estimated fare: ₩6,800"
+                android:textColor="#183F3B"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Continue -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/continueRide"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:text="Continue · KRW 6,800"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="#167568"
+        app:cornerRadius="10dp"
+        app:elevation="0dp"/>
+
+</LinearLayout>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/app_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 화면 제목 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ride settings"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            android:paddingBottom="24dp"/>
+
+        <!-- 알림 설정 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notifications"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            android:paddingBottom="12dp"/>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/tripUpdates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Trip updates"
+            android:textSize="16sp"
+            android:checked="true"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Driver arrival and trip status"
+            android:textSize="12sp"
+            android:textColor="@color/app_text_secondary"
+            android:paddingBottom="12dp"/>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/promotionalOffers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Promotional offers"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Receive special offers and promotions"
+            android:textSize="12sp"
+            android:textColor="@color/app_text_secondary"
+            android:paddingBottom="28dp"/>
+
+        <!-- 구분선 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_divider"/>
+
+        <!-- 검색 반경 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Search radius"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            android:paddingTop="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Look for rides within your selected radius"
+            android:textSize="12sp"
+            android:textColor="@color/app_text_secondary"
+            android:paddingTop="6dp"/>
+
+        <TextView
+            android:id="@+id/radiusValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="5 km"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_primary"
+            android:gravity="center"
+            android:paddingTop="16dp"/>
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/searchRadius"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:valueFrom="1"
+            android:valueTo="10"
+            android:stepSize="1"
+            android:value="5"
+            android:contentDescription="Search radius"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1 km"
+                android:textSize="12sp"
+                android:textColor="@color/app_text_secondary"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10 km"
+                android:textSize="12sp"
+                android:textColor="@color/app_text_secondary"/>
+
+        </LinearLayout>
+
+        <!-- 구분선 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_divider"/>
+
+        <!-- 화면 테마 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Appearance"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            android:paddingTop="24dp"
+            android:paddingBottom="12dp"/>
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/appearanceGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/appearanceSystem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="System"
+                android:textSize="11sp"
+                style="?attr/materialButtonOutlinedStyle"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/appearanceLight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Light"
+                android:textSize="11sp"
+                style="?attr/materialButtonOutlinedStyle"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/appearanceDark"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Dark"
+                android:textSize="11sp"
+                style="?attr/materialButtonOutlinedStyle"/>
+
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- 저장 버튼 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/savePreferences"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save preferences"
+            android:layout_marginTop="36dp"
+            android:minHeight="50dp"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

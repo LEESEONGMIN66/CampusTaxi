@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F8F3">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="12dp">
+
+            <!-- Screen Title -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Where to today?"
+                android:textColor="#183F3B"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Keimyung University · Seongseo campus"
+                android:textColor="#7C8983"
+                android:textSize="11sp"/>
+
+            <!-- Map Area -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="225dp"
+                android:layout_marginTop="14dp">
+
+                <org.maplibre.android.maps.MapView
+                    android:id="@+id/mapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+
+                <!-- Map Attribution -->
+                <TextView
+                    android:id="@+id/attribution"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="7dp"
+                    android:background="#EFFFFFFF"
+                    android:padding="5dp"
+                    android:text="Map © OpenStreetMap contributors"
+                    android:textColor="#53645D"
+                    android:textSize="8sp"/>
+
+                <!-- Pickup Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_margin="9dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#E8ECE6"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="9dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="PICKUP LOCATION"
+                            android:textColor="#167568"
+                            android:textSize="9sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/pickupLabel"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Pickup: Seongseo campus"
+                            android:textColor="#183F3B"
+                            android:textSize="12sp"
+                            android:textStyle="bold"/>
+
+                        <Spinner
+                            android:id="@+id/pickup"
+                            android:layout_width="match_parent"
+                            android:layout_height="32dp"
+                            android:minHeight="32dp"
+                            android:contentDescription="Change pickup location"
+                            android:backgroundTint="#DCE5DD"/>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </FrameLayout>
+
+            <!-- Destination Label -->
+            <TextView
+                android:id="@+id/destinationLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="DESTINATION"
+                android:textColor="#183F3B"
+                android:textSize="9sp"
+                android:textStyle="bold"/>
+
+            <!-- Hidden Destination Spinner -->
+            <Spinner
+                android:id="@+id/destination"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:visibility="gone"/>
+
+            <!-- Find a Ride -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/ride"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="17dp"
+                android:text="Find a ride"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="#167568"
+                app:cornerRadius="10dp"
+                app:elevation="0dp"/>
+
+            <!-- Book a Ride -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/scheduleRide"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="9dp"
+                android:text="Book a ride"
+                android:textAllCaps="false"
+                android:textColor="#167568"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="#EAF0E9"
+                app:cornerRadius="10dp"
+                app:strokeColor="#167568"
+                app:strokeWidth="1dp"
+                app:elevation="0dp"/>
+
+            <!-- Campus Companion Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#EAF0E9"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="9dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="YOUR CAMPUS RIDE COMPANION"
+                            android:textColor="#167568"
+                            android:textSize="7sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Ready when you are."
+                            android:textColor="#183F3B"
+                            android:textSize="9sp"/>
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="100dp"
+                        android:layout_height="46dp"
+                        android:src="@drawable/taxi_mascot"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Campus taxi mascot"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Existing BookFragment Views -->
+
+            <TextView
+                android:id="@+id/count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/minus"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:visibility="gone"
+                android:text="−"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/plus"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:visibility="gone"
+                android:text="+"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:visibility="gone"
+                android:text="Preview route"/>
+
+            <TextView
+                android:id="@+id/quote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:textIsSelectable="true"/>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:indeterminate="true"
+                app:indicatorColor="#167568"
+                app:trackColor="#DCE5DD"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/book"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:visibility="gone"
+                android:text="Book ride"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:visibility="gone"
+                android:text="Cancel ride"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/again"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:visibility="gone"
+                android:text="New booking"/>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

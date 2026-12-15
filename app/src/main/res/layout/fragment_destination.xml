@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F8F3"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="22dp"
+    android:paddingBottom="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose your stop"
+        android:textColor="#183F3B"
+        android:textSize="23sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Set a destination before choosing a ride."
+        android:textColor="#7C8983"
+        android:textSize="11sp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="FROM"
+        android:textColor="#183F3B"
+        android:textSize="9sp"
+        android:textStyle="bold"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="#EDF1EB"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/fromLocation"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingStart="13dp"
+            android:paddingEnd="13dp"
+            android:text="Seongseo Campus"
+            android:textColor="#183F3B"
+            android:textSize="12sp"/>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="TO"
+        android:textColor="#183F3B"
+        android:textSize="9sp"
+        android:textStyle="bold"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="#EDF1EB"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/toLocation"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingStart="13dp"
+            android:paddingEnd="13dp"
+            android:text="Choose destination"
+            android:textColor="#183F3B"
+            android:textSize="12sp"/>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:text="SEARCH DESTINATION"
+        android:textColor="#183F3B"
+        android:textSize="9sp"
+        android:textStyle="bold"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="#EDF1EB"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <EditText
+            android:id="@+id/destinationSearch"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:hint="Search station or hospital"
+            android:inputType="text"
+            android:singleLine="true"
+            android:paddingStart="13dp"
+            android:paddingEnd="13dp"
+            android:textColor="#183F3B"
+            android:textColorHint="#89958F"
+            android:textSize="12sp"/>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="SEARCH RESULTS"
+        android:textColor="#183F3B"
+        android:textSize="9sp"
+        android:textStyle="bold"/>
+
+    <RadioGroup
+        android:id="@+id/destinationGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/placeStation"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:buttonTint="#167568"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:text="Keimyung University Station"
+            android:textColor="#183F3B"
+            android:textSize="12sp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E5EAE3"/>
+
+        <RadioButton
+            android:id="@+id/placeGangchang"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:buttonTint="#167568"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:text="Gangchang Station"
+            android:textColor="#183F3B"
+            android:textSize="12sp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E5EAE3"/>
+
+        <RadioButton
+            android:id="@+id/placeHospital"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:buttonTint="#167568"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:text="Dongsan Hospital"
+            android:textColor="#183F3B"
+            android:textSize="12sp"/>
+
+    </RadioGroup>
+
+    <TextView
+        android:id="@+id/noSearchResults"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="No destinations found."
+        android:textColor="#7C8983"
+        android:textSize="12sp"
+        android:visibility="gone"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/confirmDestination"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Confirm destination"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="#167568"
+        app:cornerRadius="10dp"
+        app:elevation="0dp"/>
+
+</LinearLayout>

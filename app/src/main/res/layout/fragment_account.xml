@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/accountTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Account and settings"
+            android:textSize="26sp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"/>
+
+        <TextView
+            android:id="@+id/email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="16sp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"/>
+
+        <TextView
+            android:id="@+id/uid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textIsSelectable="true"/>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/largeText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Larger text for booking status"/>
+
+        <TextView
+            android:id="@+id/sample"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Booking status text preview"
+            android:textSize="16sp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"/>
+
+        <TextView
+            android:id="@+id/accountNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manual pickup is used in this project. No device location permission is requested. Dispatch and payment are classroom simulations."
+            android:textSize="16sp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signOut"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sign out"
+            android:minHeight="48dp"/>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
